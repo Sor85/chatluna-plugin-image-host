@@ -1,7 +1,7 @@
 {
     "extends": "./tsconfig.json",
     "compilerOptions": {
-        "types": ["vite/client", "@cordisjs/unyaml/types"],
+        "types": ["vite/client"],
         "rootDir": ".",
         "noEmit": true,
         "resolveJsonModule": true,
