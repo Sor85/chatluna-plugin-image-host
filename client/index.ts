@@ -10,7 +10,7 @@ export default function apply(ctx: Context) {
         path: '/image-host/:category?',
         page: async () => (await import('./page')).ImageHostPage,
         title: () => t('image-host.title'),
-        icon: 'images',
+        icon: 'photo',
         order: 70,
         group: 'capabilities',
     })
