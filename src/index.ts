@@ -16,9 +16,9 @@ export type * from './types'
 /** 数据目录固定，设置本身保存在其中的 `meta.json`；相对 ChatLuna 配置文件所在目录。 */
 export const DATA_DIR = 'data/chatluna/image-host'
 
-// 设置全部在侧栏「图床」页面中修改，插件本身没有配置项。导出只带说明的空 Schema，
-// 插件管理页据此显示说明，而不是回退到原始 YAML 编辑器。
-export const Config = Schema.object({}).description('设置在图床工作台的「设置」页编辑')
+// 设置全部在侧栏「图床」页面中修改，插件本身没有配置项。导出空 Schema，插件管理页才不会回退到原始 YAML 编辑器；
+// 宿主对没有可见字段的对象整块不渲染，指向设置页的提示由客户端经 `plugin.config` 槽位挂上（`client/plugin-config-notice.tsx`）。
+export const Config = Schema.object({})
 
 export async function apply(ctx: Context) {
     const library = new ImageLibrary(resolveFromBaseUrl(ctx.baseUrl, DATA_DIR), () => ctx.get('chatluna_webui')?.refresh('image-host.library'))

@@ -148,3 +148,5 @@ image-host.settings.section.about: About
 image-host.settings.section.aboutHint: Plugin version and basic information
 image-host.settings.library: Library
 image-host.settings.libraryStats: "{categories} categories, {images} images, {size} in total"
+image-host.pluginConfig.description: "Settings are edited in the Settings tab of the Image Host page."
+image-host.pluginConfig.open: "Open settings"

@@ -148,3 +148,5 @@ image-host.settings.section.about: 关于
 image-host.settings.section.aboutHint: 插件版本与基本信息
 image-host.settings.library: 图库
 image-host.settings.libraryStats: "{categories} 个分类，{images} 张图片，共 {size}"
+image-host.pluginConfig.description: "设置在图床页的「设置」标签中编辑。"
+image-host.pluginConfig.open: "打开设置"

@@ -11,7 +11,7 @@ Status: implemented
 - 以磁盘为准：`images/<分类>/<文件>`，`meta.json` 只存设置、描述、分类与图片的可见性、「只能随机」标记、提示词模板和哈希缓存（`src/library.ts` 的 `ImageLibrary`）。修改串行执行，结束后原子写回元数据并刷新 `image-host.library` 状态。
 - 不注册自定义回复元素，Bot 用 v2 内置的 `<img src>` 发送图片，`src` 为 HTTP 地址：`src/public.ts` 的 `/image-host/raw/:category`（随机）与 `/image-host/raw/:category/:file`（指定）不鉴权、只提供 Bot 可见分类，v2 把 http 地址原样交给平台下载，不需要 `fs:read` 授权，平台不在本机时也可用（设置 `baseUrl` 填平台能访问的地址）。`src/prompt.ts` 在 `chatluna/agent-open` 时给每个 Agent 注册 context 区提示词块 `image-host`（加载前已打开的 Agent 用 `ctx.agents.list()` 补上），模板中 `{url}` 展开为图片根地址、`{categories}` 展开为可见分类及文件名，每轮渲染、变化才重发，渲染为空时不注入。默认模板只给图片地址和清单，不教 `<img>` 用法，v2 已注入内置元素说明。模板在侧栏页面编辑并预览。
 - 不注册聊天指令：「/分类名」「/分类名/文件名」落在图片地址上，Bot 写进 `<img src>` 即可，插件因此不再依赖 Koishi。
-- 插件没有配置项，`Config` 只是带说明的空 Schema（没有 Schema 时插件管理页回退成 YAML 编辑器）：设置存在 `meta.json` 的 `settings`，只存与 `DEFAULT_SETTINGS` 不同的项，用 `image-host.settings.save` 保存，读取处每次取 `library.settings`，保存后立即生效。数据目录固定为 `data/chatluna/image-host`，因为设置就存在其中。
+- 插件没有配置项，`Config` 只是空 Schema（没有 Schema 时插件管理页回退成 YAML 编辑器），宿主不渲染没有可见字段的对象及其说明，插件页指向设置标签的提示由客户端经 `plugin.config` 槽位挂上（`client/plugin-config-notice.tsx`）：设置存在 `meta.json` 的 `settings`，只存与 `DEFAULT_SETTINGS` 不同的项，用 `image-host.settings.save` 保存，读取处每次取 `library.settings`，保存后立即生效。数据目录固定为 `data/chatluna/image-host`，因为设置就存在其中。
 - 可见性分两级，都在图片页面设置：分类「只能随机」时提示词只列分类不列文件名（标注「只能随机」），指定图片地址返回 404；单张图片「对 Bot 隐藏」时不写进提示词、不参与随机，指定地址返回 404。隐藏图片按文件名存在分类元数据的 `hidden` 中，改名、移动时随图片一起迁移。原「提示词列出文件数」设置随之删除，提示词列出全部可见文件名；旧 `meta.json` 中的该项读取时忽略、下次保存时清除。
 - 去重以 SHA-256 为准、范围是单个分类：上传跳过重复、跨分类移动拒绝重复、`dedupe()` 清理现存重复。随机地址用每分类一个洗牌袋，一轮内不重复、换轮不与上一张相同。
 - 页面（`client/`）用 `ctx.slots.route` 注册 `/image-host/:category?`；上传走 Base64 action 并由客户端分批；预览走不在 `/api` 下、校验登录 Cookie 的 `/image-host/files/:category/:file`。
