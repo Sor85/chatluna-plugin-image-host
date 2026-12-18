@@ -1,7 +1,7 @@
 import type { Context } from 'cordis'
 import type {} from '@cordisjs/plugin-server'
 import { Schema } from '@chatluna/schema'
-import { resolveFromBaseUrl } from '@chatluna/utils'
+import { resolveDataPath } from '@chatluna/utils'
 import { ImageLibrary } from './library'
 import { registerPrompt } from './prompt'
 import { registerPublicRoute } from './public'
@@ -21,7 +21,7 @@ export const DATA_DIR = 'data/chatluna/image-host'
 export const Config = Schema.object({})
 
 export async function apply(ctx: Context) {
-    const library = new ImageLibrary(resolveFromBaseUrl(ctx.baseUrl, DATA_DIR), () => ctx.get('chatluna_webui')?.refresh('image-host.library'))
+    const library = new ImageLibrary(resolveDataPath(ctx, DATA_DIR), () => ctx.get('chatluna_webui')?.refresh('image-host.library'))
     await library.load()
     // 图片经公开路由提供，没有 server 服务时没有图片地址，也不注入提示词。
     const serverUrl = () => ctx.get('server')?.baseUrl ?? ''
