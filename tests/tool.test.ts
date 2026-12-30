@@ -18,7 +18,7 @@ let library: ImageLibrary
 let tools: Map<string, ToolDefinition<any>>
 let stored: Map<string, Buffer>
 
-/** 只实现工具注册用到的 `tools.define`、`effect` 与 `get('chatluna_storage')`。 */
+/** 只实现工具注册用到的 `tools.define`、`effect` 与 `get('chatluna:storage')`。 */
 function fakeContext() {
     return {
         tools: {
@@ -29,7 +29,7 @@ function fakeContext() {
             },
         },
         effect: (execute: () => unknown) => execute(),
-        get: (name: string) => (name === 'chatluna_storage'
+        get: (name: string) => (name === 'chatluna:storage'
             ? { readFile: async (id: string) => (stored.has(id) ? { buffer: stored.get(id)! } : null) }
             : undefined),
     } as unknown as Context

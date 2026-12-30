@@ -1,5 +1,5 @@
 import type { Context } from 'cordis'
-import type { Request } from '@cordisjs/plugin-server'
+import type { Request } from '@cordisjs/server'
 import type { ImageLibrary } from './library'
 import { PUBLIC_ROUTE } from './utils'
 
@@ -26,6 +26,6 @@ export function registerPublicRoute(ctx: Context, library: ImageLibrary) {
             },
         })
     }
-    ctx.server.get(`${PUBLIC_ROUTE}/:category`, serve)
-    ctx.server.get(`${PUBLIC_ROUTE}/:category/:file`, serve)
+    ctx.std.server.get(`${PUBLIC_ROUTE}/:category`, serve)
+    ctx.std.server.get(`${PUBLIC_ROUTE}/:category/:file`, serve)
 }

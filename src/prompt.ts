@@ -13,7 +13,7 @@ export function registerPrompt(ctx: Context, library: ImageLibrary, imageUrl: ()
     const blocks = new Map<Agent, Disposable>()
     const attach = (agent: Agent) => {
         if (blocks.has(agent)) return
-        blocks.set(agent, agent.ctx.prompt.block({
+        blocks.set(agent, agent.ctx.chatluna.prompt.block({
             id: 'image-host',
             zone: 'context',
             content: () => {

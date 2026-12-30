@@ -16,7 +16,7 @@ interface SaveArgs {
     name: string
 }
 
-/** `chatluna_storage` 由 `@chatluna/storage-files` 提供，只用到读取原图这一项。 */
+/** `chatluna:storage` 由 `@chatluna/storage-files` 提供，只用到读取原图这一项。 */
 interface Storage {
     readFile(id: string): Promise<{ buffer: Buffer } | null>
 }
@@ -34,7 +34,7 @@ async function bytesOf(ctx: Context, block: ChatFileBlock) {
         return head.endsWith(';base64') ? Buffer.from(body, 'base64') : Buffer.from(decodeURIComponent(body))
     }
     if (data.type === 'reference' && data.reference.startsWith('storage://')) {
-        const storage = (ctx.get as (name: string) => Storage | undefined)('chatluna_storage')
+        const storage = (ctx.get as (name: string) => Storage | undefined)('chatluna:storage')
         if (!storage) throw new Error('未加载文件存储服务，无法读取原图')
         const file = await storage.readFile(data.reference.slice('storage://'.length))
         if (!file) throw new Error('原图已过期，无法存入图床')

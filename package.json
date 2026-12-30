@@ -55,8 +55,8 @@
         "@chatluna/server": ">=2.0.0-alpha.0",
         "@chatluna/transform": ">=2.0.0-alpha.0",
         "@chatluna/ui-server": ">=2.0.0-alpha.0",
-        "@chatluna/utils": ">=2.0.0-alpha.0",
-        "cordis": "4.0.0-rc.12"
+        "@chatluna/utils": ">=2.0.0-alpha.3",
+        "cordis": "4.0.0-rc.16"
     },
     "devDependencies": {
         "@chatluna/agent": "workspace:*",
@@ -71,17 +71,17 @@
         "@chatluna/ui-kit": "workspace:*",
         "@chatluna/ui-server": "workspace:*",
         "@chatluna/utils": "workspace:*",
-        "@cordisjs/plugin-server": "^1.7.0",
+        "@cordisjs/server": "2.0.0-rc.2",
         "@cordisjs/unyaml": "^3.0.0",
         "@types/node": "^24.0.0",
         "@types/react": "^19.2.0",
         "@types/react-dom": "^19.2.0",
-        "cordis": "4.0.0-rc.12",
+        "cordis": "4.0.0-rc.16",
         "lucide-react": "^1.31.0",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
         "react-router": "^8.3.0",
-        "typescript": "7.0.2",
+        "typescript": "7.1.2",
         "vitest": "^3.2.4"
     },
     "cordis": {
@@ -93,9 +93,9 @@
             "optional": [
                 "agents",
                 "tools",
-                "server",
-                "chatluna_server",
-                "chatluna_webui"
+                "std:server",
+                "chatluna:server",
+                "chatluna:webui"
             ]
         }
     }

@@ -3,7 +3,7 @@ import { Schema } from '@chatluna/schema'
 import type {} from '@chatluna/server'
 import type {} from '@chatluna/ui-server'
 import type {} from '@chatluna/ui-client/client'
-import type { Request } from '@cordisjs/plugin-server'
+import type { Request } from '@cordisjs/server'
 import type { ImageLibrary } from './library'
 import type { DedupeResult, LibraryView, Settings, UploadConflictMode, UploadFile, UploadResult } from './types'
 import { DEFAULT_PROMPT, DEFAULT_SETTINGS, PUBLIC_ROUTE, renderPrompt } from './utils'
@@ -40,7 +40,7 @@ const name = Schema.string().min(1).max(64).required()
 
 /** 侧栏页面的状态与操作；图片预览走带登录 Cookie 校验的独立路由，`<img>` 无法携带 Bearer 头。 */
 export function registerWebUI(ctx: Context, library: ImageLibrary, options: WebOptions) {
-    const webui = ctx.chatluna_webui
+    const webui = ctx.chatluna.webui
     webui.addEntry({ baseUrl: import.meta.url, source: '../client/index.ts', bundle: '../dist/client.js' })
     webui.exclude(PUBLIC_ROUTE)
     webui.state('image-host.library', {
@@ -107,10 +107,10 @@ export function registerWebUI(ctx: Context, library: ImageLibrary, options: WebO
         }),
     }, (patch) => library.setSettings(patch))
 
-    ctx.inject(['server', 'chatluna_server'], (ctx) => {
-        ctx.chatluna_webui.exclude(FILE_ROUTE)
-        ctx.server.get(`${FILE_ROUTE}/:category/:file`, async (req: Request & { params: { category: string, file: string } }) => {
-            if (!ctx.chatluna_server.verifyCookie(req)) return new Response(null, { status: 401 })
+    ctx.inject(['std:server', 'chatluna:server'], (ctx) => {
+        ctx.chatluna.webui.exclude(FILE_ROUTE)
+        ctx.std.server.get(`${FILE_ROUTE}/:category/:file`, async (req: Request & { params: { category: string, file: string } }) => {
+            if (!ctx.chatluna.server.verifyCookie(req)) return new Response(null, { status: 401 })
             const category = library.find(req.params.category)
             const image = category && category.images.get(req.params.file)
             if (!image) return new Response(null, { status: 404 })

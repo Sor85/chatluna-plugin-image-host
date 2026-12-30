@@ -1,5 +1,5 @@
 import type { Context } from 'cordis'
-import type {} from '@cordisjs/plugin-server'
+import type {} from '@cordisjs/server'
 import { Schema } from '@chatluna/schema'
 import { resolveDataPath } from '@chatluna/utils'
 import { ImageLibrary } from './library'
@@ -21,13 +21,13 @@ export const DATA_DIR = 'data/chatluna/image-host'
 export const Config = Schema.object({})
 
 export async function apply(ctx: Context) {
-    const library = new ImageLibrary(resolveDataPath(ctx, DATA_DIR), () => ctx.get('chatluna_webui')?.refresh('image-host.library'))
+    const library = new ImageLibrary(resolveDataPath(ctx, DATA_DIR), () => ctx.get('chatluna:webui')?.refresh('image-host.library'))
     await library.load()
     // 图片经公开路由提供，没有 server 服务时没有图片地址，也不注入提示词。
-    const serverUrl = () => ctx.get('server')?.baseUrl ?? ''
-    const imageUrl = () => (ctx.get('server') ? publicImageUrl(library.settings.baseUrl || serverUrl()) : '')
-    ctx.inject(['server'], (ctx) => registerPublicRoute(ctx, library))
+    const serverUrl = () => ctx.get('std:server')?.publicUrl ?? ''
+    const imageUrl = () => (ctx.get('std:server') ? publicImageUrl(library.settings.baseUrl || serverUrl()) : '')
+    ctx.inject(['std:server'], (ctx) => registerPublicRoute(ctx, library))
     ctx.inject(['agents'], (ctx) => registerPrompt(ctx, library, imageUrl))
     ctx.inject(['tools'], (ctx) => registerTool(ctx, library, imageUrl))
-    ctx.inject(['chatluna_webui'], (ctx) => registerWebUI(ctx, library, { serverUrl, imageUrl }))
+    ctx.inject(['chatluna:webui'], (ctx) => registerWebUI(ctx, library, { serverUrl, imageUrl }))
 }
