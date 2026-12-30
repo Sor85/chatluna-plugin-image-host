@@ -14,4 +14,4 @@
 - `public.ts` 注册 `/image-host/raw/:category` 与 `/image-host/raw/:category/:file` 供平台下载：平台请求不带登录凭据，所以不鉴权，只提供 Bot 可见的分类和图片，隐藏的分类或图片、`randomOnly` 分类的指定地址返回 404；分类和文件名大小写不敏感，文件名可省略扩展名。随机地址 `no-store`，指定地址只短时缓存，改名、替换或隐藏后很快生效。`webui.ts` 对它 `exclude` 掉 SPA 回退。
 - `webui.ts` 声明 `States`/`Actions` 线上契约。上传走 Base64 action，单批数量和体积由客户端控制、服务端按设置的 `maxFileSize` 校验并识别文件头。`image-host.settings.save` 的取值范围在 action 的 Schema 中校验，客户端做同样的检查只为即时提示。图片预览走 `/image-host/files/:category/:file`，不在 `/api` 下以便 `<img>` 直接加载，必须先 `verifyCookie`，并 `exclude` 掉 SPA 回退。
 - `types.ts` 与 `utils.ts` 不依赖 Node 内置模块，客户端直接导入；需要 Node 的逻辑（如哈希）放在 `library.ts`。
-- 错误用 `@chatluna/protocol` 的 `ChatLunaError`（`validationError`、`notFound`、conflict），由宿主 handler 映射成对应 HTTP 状态。
+- 错误用 `@chatluna/protocol` 的 `ChatLunaError`，由宿主 handler 映射成对应 HTTP 状态：校验错误用宿主的 `validationError`，`notFound` 与 `conflict` 是 `library.ts` 的本地函数，因为宿主不再导出 `notFound`。

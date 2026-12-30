@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { ChatLunaError, notFound, validationError } from '@chatluna/protocol'
+import { ChatLunaError, validationError } from '@chatluna/protocol'
 import type { CategoryView, DedupeResult, ImageEntry, Settings, UploadConflictMode, UploadFile, UploadResult } from './types'
 import { DEFAULT_PROMPT, DEFAULT_SETTINGS, invalidName, mimeOfName, normalizeFileName, sniffImage, uniqueFileName } from './utils'
 
@@ -32,6 +32,10 @@ interface Category {
 
 function conflict(message: string) {
     return new ChatLunaError({ code: 'conflict', category: 'conflict', message, retryable: false })
+}
+
+function notFound(message: string) {
+    return new ChatLunaError({ code: 'not-found', category: 'not-found', message, retryable: false })
 }
 
 function assertName(name: string, kind: '分类名' | '文件名') {
