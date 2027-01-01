@@ -1,6 +1,6 @@
 {
     "name": "chatluna-plugin-image-host",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "description": "图床插件：在 WebUI 侧栏上传并分类管理图片，自动注入提示词供 Bot 按 HTTP 地址发图，「地址/分类名」随机返回一张，「地址/分类名/文件名」返回指定图片",
     "type": "module",
     "license": "MIT",
@@ -37,6 +37,7 @@
         "dist",
         "client",
         "README.md",
+        "CHANGELOG.md",
         "LICENSE"
     ],
     "engines": {
@@ -50,10 +51,11 @@
         "typecheck": "tsc -p tsconfig.test.json && tsc -p tsconfig.client.json"
     },
     "peerDependencies": {
+        "@chatluna/message": ">=2.0.0-alpha.4",
         "@chatluna/protocol": ">=2.0.0-alpha.0",
         "@chatluna/schema": ">=2.0.0-alpha.0",
         "@chatluna/server": ">=2.0.0-alpha.0",
-        "@chatluna/transform": ">=2.0.0-alpha.0",
+        "@chatluna/storage-files": ">=2.0.0-alpha.4",
         "@chatluna/ui-server": ">=2.0.0-alpha.0",
         "@chatluna/utils": ">=2.0.0-alpha.3",
         "cordis": "4.0.0-rc.16"
@@ -65,8 +67,8 @@
         "@chatluna/protocol": "workspace:*",
         "@chatluna/schema": "workspace:*",
         "@chatluna/server": "workspace:*",
+        "@chatluna/storage-files": "workspace:*",
         "@chatluna/tool": "workspace:*",
-        "@chatluna/transform": "workspace:*",
         "@chatluna/ui-client": "workspace:*",
         "@chatluna/ui-kit": "workspace:*",
         "@chatluna/ui-server": "workspace:*",

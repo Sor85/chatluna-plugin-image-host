@@ -3,7 +3,9 @@ import { Schema } from '@chatluna/schema'
 import type { Agent } from '@chatluna/agent'
 import type { ChatFileBlock } from '@chatluna/message'
 import type {} from '@chatluna/tool'
-import { fileRefTableOf } from '@chatluna/transform'
+import { fileRefTableOf } from '@chatluna/message/attachments'
+import { fileBytes } from '@chatluna/storage-files/ref'
+import type {} from '@chatluna/storage-files'
 import type { ImageLibrary } from './library'
 
 export const TOOL_NAME = 'image_host_save'
@@ -14,11 +16,6 @@ interface SaveArgs {
     ref: string
     category: string
     name: string
-}
-
-/** `chatluna:storage` 由 `@chatluna/storage-files` 提供，只用到读取原图这一项。 */
-interface Storage {
-    readFile(id: string): Promise<{ buffer: Buffer } | null>
 }
 
 /**
@@ -34,11 +31,11 @@ async function bytesOf(ctx: Context, block: ChatFileBlock) {
         return head.endsWith(';base64') ? Buffer.from(body, 'base64') : Buffer.from(decodeURIComponent(body))
     }
     if (data.type === 'reference' && data.reference.startsWith('storage://')) {
-        const storage = (ctx.get as (name: string) => Storage | undefined)('chatluna:storage')
+        const storage = ctx.get('chatluna:storage')
         if (!storage) throw new Error('未加载文件存储服务，无法读取原图')
-        const file = await storage.readFile(data.reference.slice('storage://'.length))
+        const file = await storage.resolve(data.reference.slice('storage://'.length))
         if (!file) throw new Error('原图已过期，无法存入图床')
-        return file.buffer
+        return fileBytes(file)
     }
     throw new Error('ChatLuna 没有保存这张图片的原图，无法存入图床')
 }

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import type { Context } from 'cordis'
 import type { ChatFileBlock, ChatMessage } from '@chatluna/message'
 import type { ToolCallContext, ToolDefinition } from '@chatluna/tool'
-import { fileRefTableOf } from '@chatluna/transform'
+import { fileRefTableOf } from '@chatluna/message/attachments'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { ImageLibrary } from '../src/library'
 import { registerTool, TOOL_NAME } from '../src/tool'
@@ -30,7 +30,7 @@ function fakeContext() {
         },
         effect: (execute: () => unknown) => execute(),
         get: (name: string) => (name === 'chatluna:storage'
-            ? { readFile: async (id: string) => (stored.has(id) ? { buffer: stored.get(id)! } : null) }
+            ? { resolve: async (id: string) => (stored.has(id) ? { read: async () => stored.get(id)! } : undefined) }
             : undefined),
     } as unknown as Context
 }
