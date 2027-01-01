@@ -6,11 +6,11 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Sor85/chatluna-plugin-image-host.git"
+        "url": "git+https://github.com/sor85-chatluna-plugins/chatluna-plugin-image-host.git"
     },
-    "homepage": "https://github.com/Sor85/chatluna-plugin-image-host#readme",
+    "homepage": "https://github.com/sor85-chatluna-plugins/chatluna-plugin-image-host#readme",
     "bugs": {
-        "url": "https://github.com/Sor85/chatluna-plugin-image-host/issues"
+        "url": "https://github.com/sor85-chatluna-plugins/chatluna-plugin-image-host/issues"
     },
     "keywords": [
         "chatluna-plugin",
