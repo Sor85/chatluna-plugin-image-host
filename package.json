@@ -45,7 +45,6 @@
     },
     "scripts": {
         "sync": "node scripts/sync-to-v2.mjs",
-        "release": "node scripts/publish.mjs",
         "build": "yakumo build",
         "test": "vitest run",
         "typecheck": "tsc -p tsconfig.test.json && tsc -p tsconfig.client.json"
